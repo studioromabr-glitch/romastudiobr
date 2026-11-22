@@ -14,13 +14,24 @@ interface MoedaRomaProps {
   size?: number;
 }
 
+type CoinSide = 'front' | 'back';
+
+function flipFairCoin(): CoinSide {
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return arr[0] % 2 === 0 ? 'front' : 'back';
+  }
+  return Math.random() < 0.5 ? 'front' : 'back';
+}
+
 export default function MoedaRoma({
   frontSrc,
   backSrc,
   size = 350,
 }: MoedaRomaProps) {
   const [spinning, setSpinning] = useState(false);
-  const [landedRoma, setLandedRoma] = useState(true);
+  const [landedSide, setLandedSide] = useState<CoinSide>('front');
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const spinAnim = useRef<ReturnType<typeof animate> | null>(null);
@@ -90,23 +101,26 @@ export default function MoedaRoma({
     )
   `;
 
-  const spinToRoma = () => {
+  const spinCoin = () => {
     if (spinning) return;
     setSpinning(true);
-    setLandedRoma(false);
+
+    const outcome = flipFairCoin();
 
     spinAnim.current?.stop();
     const current = turn.get();
     const nextFullCycle = Math.ceil(current / 360) * 360;
-    const targetDeg = nextFullCycle + 360 * 5;
+    const extraSpins = 360 * 5;
+    const targetDeg = outcome === 'front' ? nextFullCycle + extraSpins : nextFullCycle + extraSpins + 180;
 
     spinAnim.current = animate(turn, targetDeg, {
       duration: 2.3,
       ease: [0.16, 1, 0.3, 1],
       onComplete: () => {
-        turn.jump(0);
+        turn.jump(outcome === 'front' ? 0 : 180);
+        setLandedSide(outcome);
         setSpinning(false);
-        setLandedRoma(true);
+        liftZ.set(1);
       },
     });
   };
@@ -165,10 +179,8 @@ export default function MoedaRoma({
       // ignora
     }
 
-    if (!g.moved) {
-      spinToRoma();
-    } else if (!spinning) {
-      spinToRoma();
+    if (!spinning) {
+      spinCoin();
     }
   };
 
@@ -195,7 +207,7 @@ export default function MoedaRoma({
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            spinToRoma();
+            spinCoin();
           }
         }}
         style={{ width: `${size}px`, height: `${size}px` }}
@@ -260,18 +272,18 @@ export default function MoedaRoma({
       <div className="mt-6 flex flex-col items-center gap-1.5 text-center">
         <button
           type="button"
-          onClick={spinToRoma}
+          onClick={spinCoin}
           className="text-xs uppercase tracking-[0.26em] text-[#121212]/80 hover:text-[#C41212] font-bold transition-colors cursor-pointer"
         >
-          {spinning ? 'GIRANDO...' : 'CARA OU COROA?'}
+          {spinning
+            ? 'GIRANDO...'
+            : `CARA OU COROA? • ${landedSide === 'front' ? 'FRENTE' : 'VERSO'}`}
         </button>
 
         <p className="text-xs text-[#121212]/65 font-medium">
           {spinning
             ? 'A moeda está girando...'
-            : landedRoma
-            ? 'Clique na moeda para girar e ver onde ela para.'
-            : 'Clique na moeda para lançar novamente.'}
+            : 'Clique ou arraste na moeda para girar.'}
         </p>
       </div>
     </div>
