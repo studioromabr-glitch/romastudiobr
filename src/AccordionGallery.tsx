@@ -50,7 +50,7 @@ export default function AccordionGallery({
   tilt = 4,
   stagger = 0.04,
   showLabels = true,
-  grayscale = false,
+  grayscale = true,
   className = '',
 }: AccordionGalleryProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -126,7 +126,7 @@ export default function AccordionGallery({
           if (media) {
             const drift = Math.max(-1.5, Math.min(1.5, active - i));
             const shift = drift * parallax * mediaSize * 0.04;
-            const gray = grayscale ? (isActive ? 0 : 1) : 0;
+            const gray = grayscale ? (isActive ? 0 : 0.88) : 0;
             tl.to(
               media,
               {
@@ -135,7 +135,7 @@ export default function AccordionGallery({
                 x: vertical ? 0 : isActive ? 0 : shift,
                 y: vertical ? (isActive ? 0 : shift) : 0,
                 '--ag-gray': gray,
-                '--ag-dim': isActive ? 0.04 : 0.2,
+                '--ag-dim': isActive ? 0.04 : 0.26,
                 duration: dur,
                 ease,
               },
@@ -234,12 +234,22 @@ export default function AccordionGallery({
   const handlePointerUp = (i: number, item: AccordionGalleryItem) => {
     const wasDragging = dragRef.current.moved;
     dragRef.current = { pointerId: null, startX: 0, moved: false };
-    if (!wasDragging && i === active) {
+    if (wasDragging) return;
+
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 640;
+    if (isMobile) {
+      item.onSelect?.();
+      return;
+    }
+
+    if (i !== active) {
+      setActive(i);
+    } else {
       item.onSelect?.();
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent, item: AccordionGalleryItem) => {
+  const handleKeyDown = (i: number, e: React.KeyboardEvent, item: AccordionGalleryItem) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
       goNext();
@@ -248,7 +258,11 @@ export default function AccordionGallery({
       goPrev();
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      item.onSelect?.();
+      if (i !== active) {
+        setActive(i);
+      } else {
+        item.onSelect?.();
+      }
     }
   };
 
@@ -288,7 +302,7 @@ export default function AccordionGallery({
                 flexGrow: isActive ? 2.6 : 1,
               }}
               onPointerUp={() => handlePointerUp(i, item)}
-              onKeyDown={(e) => handleKeyDown(e, item)}
+              onKeyDown={(e) => handleKeyDown(i, e, item)}
               role="listitem"
               tabIndex={0}
               aria-current={isActive ? 'true' : undefined}
@@ -342,8 +356,8 @@ export default function AccordionGallery({
         })}
       </div>
 
-      {/* Controles suaves por setinhas + indicadores */}
-      <div className="mt-5 flex items-center justify-between gap-4">
+      {/* Controles suaves por setinhas + indicadores (somente desktop/tablet) */}
+      <div className="ag-controls">
         <div className="flex items-center gap-2">
           {items.map((item, idx) => (
             <button

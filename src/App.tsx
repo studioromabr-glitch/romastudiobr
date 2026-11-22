@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import MoedaRoma from './MoedaRoma';
 import AccordionGallery from './AccordionGallery';
+import GradientText from './GradientText';
 
 const HEADER_LOGO_SRC = '/Roma Studio Logo with Red Arch Emblem.png';
 const MOEDA_FRENTE_SRC = '/moeda-frente.png';
@@ -41,7 +42,7 @@ export function App() {
   const sendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
     const text = encodeURIComponent(
-      `Olá, Roma Studio! Chamo-me ${name}${business ? ` (${business})` : ''} e tenho interesse em: ${interestTopic}.`
+      `Olá, Roma Studio! Me chamo ${name}${business ? ` (${business})` : ''} e tenho interesse em: ${interestTopic}.`
     );
     window.open(`https://wa.me/5500000000000?text=${text}`, '_blank');
     setModalOpen(false);
@@ -174,10 +175,17 @@ export function App() {
               ESTRATÉGIA, CRIATIVIDADE &amp; PERFORMANCE
             </p>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.03] text-[#121212] uppercase">
-              A SUA MARCA
-              <span className="block">NO PRÓXIMO</span>
-              <span className="block text-[#C41212]">NÍVEL DIGITAL.</span>
+           <h1 className="text-4xl sm:text-6xl lg:text-[60px] font-extrabold tracking-tight leading-[1.05] text-[#121212] uppercase">
+              <span className="block sm:whitespace-nowrap">A SUA MARCA NO</span>
+              <span className="block">
+                <GradientText
+                  colors={['#C41212', '#FF3B3B', '#7D0909', '#C41212']}
+                  animationSpeed={5}
+                  glow={0.22}
+                >
+                  PRÓXIMO NÍVEL.
+                </GradientText>
+              </span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#121212]/75 max-w-xl leading-relaxed font-medium">
@@ -250,7 +258,7 @@ export function App() {
             gap={12}
             radius={16}
             expandRatio={0.62}
-            grayscale={false}
+            grayscale={true}
           />
         </div>
       </section>
@@ -266,7 +274,7 @@ export function App() {
               Pronto para acelerar o crescimento da sua empresa?
             </h2>
             <p className="text-sm sm:text-base text-[#F6F2E9]/75">
-              Fale diretamente com a nossa equipa para alinhar o âmbito, prazos e estratégia.
+              Fale diretamente com nossa equipe para alinhar escopo, prazos e estratégia.
             </p>
           </div>
 
@@ -328,7 +336,7 @@ export function App() {
 
           <div className="space-y-2.5 text-sm">
             <p className="text-xs uppercase tracking-[0.2em] text-[#121212]/55 font-bold mb-3">
-              Contacto
+              Contato
             </p>
             <a
               href="https://wa.me/5500000000000"
@@ -369,13 +377,13 @@ export function App() {
               Iniciar conversa
             </h3>
             <p className="text-sm text-[#121212]/70 mb-6">
-              Preencha abaixo para direcionar o seu atendimento no WhatsApp.
+              Preencha abaixo para direcionar seu atendimento no WhatsApp.
             </p>
 
             <form onSubmit={sendWhatsApp} className="space-y-4">
               <div>
                 <label className="block text-xs uppercase tracking-wider font-bold mb-1.5">
-                  O seu nome
+                  Seu nome
                 </label>
                 <input
                   type="text"
