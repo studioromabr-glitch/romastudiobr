@@ -31,7 +31,6 @@ export default function MoedaRoma({
   size = 350,
 }: MoedaRomaProps) {
   const [spinning, setSpinning] = useState(false);
-  const [landedSide, setLandedSide] = useState<CoinSide>('front');
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const spinAnim = useRef<ReturnType<typeof animate> | null>(null);
@@ -111,14 +110,14 @@ export default function MoedaRoma({
     const current = turn.get();
     const nextFullCycle = Math.ceil(current / 360) * 360;
     const extraSpins = 360 * 5;
-    const targetDeg = outcome === 'front' ? nextFullCycle + extraSpins : nextFullCycle + extraSpins + 180;
+    const targetDeg =
+      outcome === 'front' ? nextFullCycle + extraSpins : nextFullCycle + extraSpins + 180;
 
     spinAnim.current = animate(turn, targetDeg, {
       duration: 2.3,
       ease: [0.16, 1, 0.3, 1],
       onComplete: () => {
         turn.jump(outcome === 'front' ? 0 : 180);
-        setLandedSide(outcome);
         setSpinning(false);
         liftZ.set(1);
       },
@@ -275,15 +274,13 @@ export default function MoedaRoma({
           onClick={spinCoin}
           className="text-xs uppercase tracking-[0.26em] text-[#121212]/80 hover:text-[#C41212] font-bold transition-colors cursor-pointer"
         >
-          {spinning
-            ? 'GIRANDO...'
-            : `CARA OU COROA? • ${landedSide === 'front' ? 'FRENTE' : 'VERSO'}`}
+          {spinning ? 'GIRANDO...' : 'CARA OU COROA?'}
         </button>
 
         <p className="text-xs text-[#121212]/65 font-medium">
           {spinning
             ? 'A moeda está girando...'
-            : 'Clique ou arraste na moeda para girar.'}
+            : 'Clique na moeda para girar e ver onde ela para.'}
         </p>
       </div>
     </div>
