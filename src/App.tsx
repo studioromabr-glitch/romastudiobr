@@ -214,16 +214,19 @@ export function App() {
                 theme="dark"
                 backgroundColor="#C41212"
                 textColor="#F6F2E9"
-                borderColor="rgba(196, 18, 18, 0.35)"
-                color="#FF6B6B"
-                trailColor="#C41212"
-                radius={0}
-                thickness={2}
-                duration={4}
-                glow={0.65}
+                borderColor="rgba(246, 242, 233, 0.25)"
+                color="#FFF4E0"
+                trailColor="#FF3B3B"
+                radius={6}
+                thickness={2.5}
+                duration={3.2}
+                trailLength={0.42}
+                stars={1}
+                glow={1}
+                sparkle={true}
                 hover="lap"
                 clickPulse
-                className="px-7 py-3.5 text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors"
+                className="px-8 py-4 text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors"
               >
                 Tenho Interesse
               </StarBorder>
