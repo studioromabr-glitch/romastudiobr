@@ -3,6 +3,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import MoedaRoma from './MoedaRoma';
 import AccordionGallery from './AccordionGallery';
 import GradientText from './GradientText';
+import StarBorder from './StarBorder';
 
 const HEADER_LOGO_SRC = '/Roma Studio Logo with Red Arch Emblem.png';
 const MOEDA_FRENTE_SRC = '/moeda-frente.png';
@@ -21,6 +22,7 @@ export function App() {
   const [activeServiceIndex, setActiveServiceIndex] = useState<number>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [policiesOpen, setPoliciesOpen] = useState(false);
   const [interestTopic, setInterestTopic] = useState('Projeto Completo');
   const [name, setName] = useState('');
   const [business, setBusiness] = useState('');
@@ -47,7 +49,11 @@ export function App() {
     const text = encodeURIComponent(
       `Olá, Roma Studio!${cleanName ? ` Me chamo ${cleanName}` : ''}${cleanBusiness ? ` (${cleanBusiness})` : ''} e tenho interesse em: ${interestTopic}.`
     );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
     setModalOpen(false);
   };
 
@@ -81,6 +87,7 @@ export function App() {
       <div className="bg-[#121212] text-[#F6F2E9] text-[11px] sm:text-xs py-2.5 px-4 text-center tracking-[0.18em] uppercase font-medium">
         <span>DIAGNÓSTICO DIGITAL ESTRATÉGICO PARA A SUA MARCA. </span>
         <button
+          type="button"
           onClick={() => openInterest('Diagnóstico Digital Gratuito')}
           className="underline underline-offset-4 text-[#F6F2E9] hover:text-[#ff4d4d] font-semibold cursor-pointer ml-1"
         >
@@ -106,6 +113,7 @@ export function App() {
             {SERVICE_NAV.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleNavigateToService(item.index)}
                 className="hover:text-[#C41212] transition-colors cursor-pointer"
               >
@@ -119,6 +127,7 @@ export function App() {
 
           <div className="hidden md:flex items-center shrink-0">
             <button
+              type="button"
               onClick={() => openInterest('Projeto Completo')}
               className="px-7 py-3 bg-[#C41212] text-[#F6F2E9] text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors cursor-pointer"
             >
@@ -127,6 +136,7 @@ export function App() {
           </div>
 
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 text-[#121212]"
             aria-label="Abrir menu"
@@ -147,6 +157,7 @@ export function App() {
             {SERVICE_NAV.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleNavigateToService(item.index)}
                 className="block w-full text-left py-2 text-sm font-semibold border-b border-[#121212]/10"
               >
@@ -161,6 +172,7 @@ export function App() {
               Fale Conosco
             </a>
             <button
+              type="button"
               onClick={() => openInterest('Projeto Completo')}
               className="w-full mt-2 py-3.5 bg-[#C41212] text-[#F6F2E9] text-sm font-bold"
             >
@@ -197,12 +209,24 @@ export function App() {
             </p>
 
             <div className="pt-3 flex flex-wrap items-center gap-4">
-              <button
+              <StarBorder
                 onClick={() => openInterest('Projeto Completo')}
-                className="px-7 py-3.5 bg-[#C41212] text-[#F6F2E9] text-sm font-bold hover:bg-[#9E0E0E] transition-colors cursor-pointer"
+                theme="dark"
+                backgroundColor="#C41212"
+                textColor="#F6F2E9"
+                borderColor="rgba(196, 18, 18, 0.35)"
+                color="#FF6B6B"
+                trailColor="#C41212"
+                radius={0}
+                thickness={2}
+                duration={4}
+                glow={0.65}
+                hover="lap"
+                clickPulse
+                className="px-7 py-3.5 text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors"
               >
                 Tenho Interesse
-              </button>
+              </StarBorder>
 
               <a
                 href="#servicos"
@@ -282,6 +306,7 @@ export function App() {
           </div>
 
           <button
+            type="button"
             onClick={() => openInterest('Projeto Completo — Roma Studio')}
             className="px-8 py-4 bg-[#C41212] text-[#F6F2E9] text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
           >
@@ -315,6 +340,7 @@ export function App() {
               Início
             </a>
             <button
+              type="button"
               onClick={() => openInterest('Contato via Rodapé')}
               className="block hover:text-[#C41212] cursor-pointer"
             >
@@ -329,6 +355,7 @@ export function App() {
             {SERVICE_NAV.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleNavigateToService(item.index)}
                 className="block hover:text-[#C41212] cursor-pointer"
               >
@@ -349,9 +376,13 @@ export function App() {
             >
               WhatsApp
             </a>
-            <a href="#politicas" className="block text-[#121212]/70 hover:text-[#121212]">
+            <button
+              type="button"
+              onClick={() => setPoliciesOpen(true)}
+              className="block text-[#121212]/70 hover:text-[#121212] cursor-pointer text-left"
+            >
               Políticas da Agência
-            </a>
+            </button>
           </div>
         </div>
 
@@ -366,6 +397,7 @@ export function App() {
         <div className="fixed inset-0 z-50 bg-[#121212]/65 flex items-center justify-center p-4">
           <div className="bg-[#F6F2E9] border border-[#121212]/20 max-w-md w-full p-8 relative">
             <button
+              type="button"
               onClick={() => setModalOpen(false)}
               className="absolute top-5 right-5 text-[#121212]/60 hover:text-[#121212] cursor-pointer"
               aria-label="Fechar"
@@ -429,6 +461,21 @@ export function App() {
                 </select>
               </div>
 
+              <p className="text-[11px] text-[#121212]/65 leading-relaxed">
+                Ao continuar, concorda com a nossa{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalOpen(false);
+                    setPoliciesOpen(true);
+                  }}
+                  className="underline font-semibold text-[#121212] hover:text-[#C41212] cursor-pointer"
+                >
+                  Política de Privacidade e Termos
+                </button>{' '}
+                e autoriza o contacto inicial via WhatsApp.
+              </p>
+
               <button
                 type="submit"
                 className="w-full py-3.5 bg-[#C41212] text-[#F6F2E9] text-sm font-bold hover:bg-[#9E0E0E] transition-colors cursor-pointer"
@@ -436,6 +483,58 @@ export function App() {
                 Continuar para o WhatsApp
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL POLÍTICAS DA AGÊNCIA */}
+      {policiesOpen && (
+        <div className="fixed inset-0 z-50 bg-[#121212]/65 flex items-center justify-center p-4">
+          <div className="bg-[#F6F2E9] border border-[#121212]/20 max-w-xl w-full max-h-[85vh] overflow-y-auto p-8 relative space-y-4">
+            <button
+              type="button"
+              onClick={() => setPoliciesOpen(false)}
+              className="absolute top-5 right-5 text-[#121212]/60 hover:text-[#121212] cursor-pointer"
+              aria-label="Fechar políticas"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <p className="text-xs uppercase tracking-[0.22em] text-[#C41212] font-bold">
+              Roma Studio
+            </p>
+            <h3 className="text-2xl font-extrabold text-[#121212]">
+              Política de Privacidade e Termos de Uso
+            </h3>
+
+            <div className="space-y-3 text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
+              <p>
+                <strong>1. Dados tratados:</strong> Este site não recolhe nem armazena
+                senhas, fotografias de perfil, documentos sensíveis ou dados de
+                cartão/pagamento. Os dados preenchidos no formulário (nome, empresa ou
+                Instagram e serviço pretendido) são utilizados apenas para preparar a
+                mensagem de contacto no WhatsApp.
+              </p>
+              <p>
+                <strong>2. Direitos do titular (LGPD / GDPR):</strong> Pode solicitar a
+                correção, atualização ou eliminação de informações partilhadas através do
+                canal oficial <strong>studioromabr@gmail.com</strong> ou pelo Instagram{' '}
+                <strong>@studioromabr</strong>.
+              </p>
+              <p>
+                <strong>3. Propriedade intelectual:</strong> Todos os elementos visuais,
+                marcas, textos e componentes apresentados pertencem à Roma Studio ou aos
+                respetivos titulares, sendo proibida a reprodução não autorizada.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setPoliciesOpen(false)}
+              className="mt-2 px-6 py-3 bg-[#121212] text-[#F6F2E9] text-xs font-bold uppercase tracking-wider hover:bg-[#C41212] transition-colors cursor-pointer"
+            >
+              Fechar
+            </button>
           </div>
         </div>
       )}
