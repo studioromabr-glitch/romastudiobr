@@ -8,6 +8,7 @@ const HEADER_LOGO_SRC = '/Roma Studio Logo with Red Arch Emblem.png';
 const MOEDA_FRENTE_SRC = '/moeda-frente.png';
 const MOEDA_VERSO_SRC = '/moeda-verso.png';
 const PILLARS_BG_SRC = '/Ancient Rome in Cream and Burgundy.png';
+const WHATSAPP_NUMBER = '5519978266328';
 
 const SERVICE_NAV = [
   { id: 'sites', label: 'Sites', index: 0, topic: 'I. Desenvolvimento de Sites' },
@@ -41,10 +42,12 @@ export function App() {
 
   const sendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanName = name.trim();
+    const cleanBusiness = business.trim();
     const text = encodeURIComponent(
-      `Olá, Roma Studio! Me chamo ${name}${business ? ` (${business})` : ''} e tenho interesse em: ${interestTopic}.`
+      `Olá, Roma Studio!${cleanName ? ` Me chamo ${cleanName}` : ''}${cleanBusiness ? ` (${cleanBusiness})` : ''} e tenho interesse em: ${interestTopic}.`
     );
-    window.open(`https://wa.me/5500000000000?text=${text}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
     setModalOpen(false);
   };
 
@@ -175,7 +178,7 @@ export function App() {
               ESTRATÉGIA, CRIATIVIDADE &amp; PERFORMANCE
             </p>
 
-           <h1 className="text-4xl sm:text-6xl lg:text-[60px] font-extrabold tracking-tight leading-[1.05] text-[#121212] uppercase">
+            <h1 className="text-4xl sm:text-6xl lg:text-[60px] font-extrabold tracking-tight leading-[1.05] text-[#121212] uppercase">
               <span className="block sm:whitespace-nowrap">A SUA MARCA NO</span>
               <span className="block">
                 <GradientText
@@ -339,7 +342,7 @@ export function App() {
               Contato
             </p>
             <a
-              href="https://wa.me/5500000000000"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noreferrer"
               className="block font-bold text-[#C41212] hover:underline"
