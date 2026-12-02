@@ -318,6 +318,19 @@ export function App() {
             expandRatio={0.62}
             grayscale={true}
           />
+
+          <nav aria-label="Páginas dos serviços" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICE_NAV.map((item) => (
+              <a
+                key={item.id}
+                href={'/servicos/' + item.id + '/'}
+                className="flex items-center justify-between gap-3 border border-[#121212]/15 bg-[#F6F2E9] p-4 text-sm font-bold hover:border-[#C41212] hover:text-[#C41212] transition-colors"
+              >
+                {item.topic.replace(/^[IV]+\.\s+/, '')}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
@@ -384,14 +397,13 @@ export function App() {
               Serviços
             </p>
             {SERVICE_NAV.map((item) => (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNavigateToService(item.index)}
-                className="block hover:text-[#C41212] cursor-pointer"
+                href={'/servicos/' + item.id + '/'}
+                className="block hover:text-[#C41212]"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </div>
 
@@ -513,6 +525,18 @@ export function App() {
             </form>
           </div>
         </div>
+      )}
+
+      {!modalOpen && !mobileMenuOpen && (
+        <a
+          className="whatsapp-float"
+          href={'https://wa.me/' + WHATSAPP_NUMBER}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Conversar com a Roma Studio no WhatsApp (abre em nova aba)"
+        >
+          WhatsApp
+        </a>
       )}
 
     </div>
