@@ -6,6 +6,7 @@ import './AccordionGallery.css';
 export interface AccordionGalleryItem {
   image: string;
   label: string;
+  actionLabel?: string;
   alt?: string;
   link?: string;
   onSelect?: () => void;
@@ -347,7 +348,7 @@ export default function AccordionGallery({
                     }}
                     style={{ opacity: isActive ? 1 : 0 }}
                   >
-                    {item.label} — Tenho Interesse ↗
+                    {item.label} — {item.actionLabel ?? 'Tenho Interesse'} ↗
                   </span>
                 </span>
               )}

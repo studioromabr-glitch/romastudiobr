@@ -77,7 +77,8 @@ export function App() {
     {
       image: '/Classical Ruins Digital Design Banner.png',
       label: 'I. Desenvolvimento de Sites',
-      onSelect: () => openInterest('I. Desenvolvimento de Sites'),
+      actionLabel: 'Conhecer serviço',
+      onSelect: () => window.location.assign('/servicos/sites/'),
     },
     {
       image: '/Roman Social Media Forum.png',
@@ -301,7 +302,7 @@ export function App() {
               </h2>
             </div>
             <p className="text-sm text-[#121212]/75 max-w-md leading-relaxed">
-              Arraste para o lado ou use as setinhas para navegar entre as frentes e clique no painel ativo para solicitar atendimento.
+              Arraste para o lado ou use as setinhas para navegar entre as frentes e clique no painel ativo para conhecer o serviço ou solicitar atendimento.
             </p>
           </div>
 
@@ -319,8 +320,8 @@ export function App() {
             grayscale={true}
           />
 
-          <nav aria-label="Páginas dos serviços" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICE_NAV.map((item) => (
+          <nav aria-label="Páginas dos serviços" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICE_NAV.filter((item) => item.id !== "sites").map((item) => (
               <a
                 key={item.id}
                 href={'/servicos/' + item.id + '/'}
