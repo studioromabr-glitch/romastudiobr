@@ -4,33 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/logo-roma.png">
+  <link rel="stylesheet" href="/documentos.css">
   <title>Termos de Uso | Roma Studio Agency</title>
-  <style>
-    :root { color: #121212; background: #f7f3ec; font: 100%/1.65 system-ui, sans-serif; }
-    body { margin: 0; }
-    header, main, footer { max-width: 46rem; margin: auto; padding: 1.25rem; }
-    h1, h2 { line-height: 1.2; }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); margin-top: 0; }
-    h2 { margin-top: 2rem; }
-    a { color: #a31515; }
-    footer { border-top: 1px solid #12121233; }
-  </style>
 </head>
 <body>
-  <header><a href="/">Roma Studio Agency · Voltar ao site</a></header>
+  <header class="shell topbar">
+    <a href="/"><img src="/logo-roma.png" alt="Roma Studio Agency — início" width="72" height="72"></a>
+    <a class="return" href="/"><span aria-hidden="true">←</span> Voltar ao site</a>
+  </header>
   <main>
-<h1>Termos de Uso</h1>
+    <div class="hero"><div class="shell"><h1>Termos de Uso</h1></div></div>
+    <div class="shell layout">
+      <nav class="contents" aria-label="Nesta página">
+        <h2>Nesta página</h2>
+        <ul>
+<li><a href="#orcamentos-contratacao">Orçamentos e contratação</a></li>
+<li><a href="#uso-do-site">Uso do site e propriedade intelectual</a></li>
+<li><a href="#privacidade-contato">Privacidade e contato</a></li>
+        </ul>
+      </nav>
+      <article class="document" aria-label="Termos de Uso">
 <p>Estes termos se aplicam à navegação no site institucional da Roma Studio Agency, que atua em Campinas, SP.</p>
-
-<h2>Orçamentos e contratação</h2>
+      <section id="orcamentos-contratacao" aria-labelledby="orcamentos-contratacao-titulo">
+        <h2 id="orcamentos-contratacao-titulo">Orçamentos e contratação</h2>
 <p>O site apresenta os serviços da agência e oferece formas de iniciar uma conversa. O envio de uma solicitação pelo WhatsApp inicia o atendimento. Escopo, valores, prazos, entregas e condições de pagamento são definidos em proposta e contrato separados, aceitos pelas partes. Estes termos preservam os direitos previstos na legislação aplicável.</p>
-
-<h2>Uso do site e propriedade intelectual</h2>
+      </section>
+      <section id="uso-do-site" aria-labelledby="uso-do-site-titulo">
+        <h2 id="uso-do-site-titulo">Uso do site e propriedade intelectual</h2>
 <p>Use o site de forma lícita e respeite os direitos de terceiros. Textos, marcas, imagens e outros materiais estão sujeitos aos direitos de seus respectivos titulares. A reprodução ou exploração desses materiais depende de autorização quando exigida pela legislação.</p>
-
-<h2>Privacidade e contato</h2>
+      </section>
+      <section id="privacidade-contato" aria-labelledby="privacidade-contato-titulo">
+        <h2 id="privacidade-contato-titulo">Privacidade e contato</h2>
 <p>Consulte a <a href="/privacidade.html">Política de Privacidade</a> para saber como tratamos dados pessoais. Em caso de dúvida, escreva para <a href="mailto:studioromasbr@gmail.com">studioromasbr@gmail.com</a>.</p>
+      </section>
+      </article>
+    </div>
   </main>
-  <footer><a href="/privacidade.html">Política de Privacidade</a> · <a href="/termos.html">Termos de Uso</a></footer>
+  <footer class="shell footer">
+    <span>Roma Studio Agency · Campinas, SP</span>
+    <nav aria-label="Documentos jurídicos">
+      <a href="/privacidade.html">Política de Privacidade</a>
+      <a href="/termos.html" aria-current="page">Termos de Uso</a>
+    </nav>
+  </footer>
 </body>
 </html>
