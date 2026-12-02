@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import MoedaRoma from './MoedaRoma';
 import AccordionGallery from './AccordionGallery';
@@ -26,6 +26,23 @@ export function App() {
   const [interestTopic, setInterestTopic] = useState('Projeto Completo');
   const [name, setName] = useState('');
   const [business, setBusiness] = useState('');
+  const [showStaticCoin, setShowStaticCoin] = useState(true);
+
+  useEffect(() => {
+    const preload = (src: string) => {
+      const img = new Image();
+      img.src = src;
+      img.decoding = 'async';
+    };
+    preload(MOEDA_FRENTE_SRC);
+    preload(MOEDA_VERSO_SRC);
+
+    const timer = window.setTimeout(() => {
+      setShowStaticCoin(false);
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const openInterest = (topic = 'Projeto Completo') => {
     setInterestTopic(topic);
@@ -241,11 +258,23 @@ export function App() {
           </div>
 
           <div className="lg:col-span-5 flex items-center justify-center">
-            <MoedaRoma
-              frontSrc={MOEDA_FRENTE_SRC}
-              backSrc={MOEDA_VERSO_SRC}
-              size={350}
-            />
+            {showStaticCoin ? (
+              <img
+                src={MOEDA_FRENTE_SRC}
+                alt="Roma Studio"
+                width={350}
+                height={350}
+                loading="eager"
+                decoding="sync"
+                className="w-[350px] h-[350px] rounded-full object-cover select-none"
+              />
+            ) : (
+              <MoedaRoma
+                frontSrc={MOEDA_FRENTE_SRC}
+                backSrc={MOEDA_VERSO_SRC}
+                size={350}
+              />
+            )}
           </div>
         </div>
       </section>
