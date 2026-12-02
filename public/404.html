@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/logo-roma.png">
+  <link rel="stylesheet" href="/documentos.css">
+  <title>Página não encontrada | Roma Studio Agency</title>
+  <style>
+    body { min-height: 100svh; display: flex; flex-direction: column; }
+    main { flex: 1; display: grid; align-items: center; }
+    .hero .shell { padding-block: clamp(3rem, 9vw, 8rem); }
+    .error-code {
+      margin: 0 0 .75rem;
+      color: #ffb59f;
+      font-size: .85rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1::before { content: none; }
+    .message { max-width: 42ch; margin: 1.25rem 0 2rem; }
+    .home {
+      display: inline-block;
+      padding: .8rem 1.25rem;
+      color: #321616;
+      background: #f7f3ec;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .home:hover { background: #f6ddce; }
+    .home:focus-visible { outline-color: #f7f3ec; }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a href="/"><img src="/logo-roma.png" alt="Roma Studio Agency — início" width="72" height="72"></a>
+  </header>
+  <main class="hero">
+    <div class="shell">
+      <p class="error-code">Erro 404</p>
+      <h1>Página não encontrada</h1>
+      <p class="message">O endereço pode ter mudado ou estar incorreto. Volte ao início para continuar navegando.</p>
+      <a class="home" href="/">Voltar ao início <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <span>Roma Studio Agency · Campinas, SP</span>
+    <nav aria-label="Documentos jurídicos">
+      <a href="/privacidade.html">Política de Privacidade</a>
+      <a href="/termos.html">Termos de Uso</a>
+    </nav>
+  </footer>
+</body>
+</html>
