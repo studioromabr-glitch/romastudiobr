@@ -83,18 +83,21 @@ export function App() {
     {
       image: '/Roman Social Media Forum.png',
       label: 'II. Social Media',
-      onSelect: () => openInterest('II. Social Media'),
+      actionLabel: 'Conhecer serviço',
+      onSelect: () => window.location.assign('/servicos/social/'),
     },
     {
       image: '/Ancient City Paid Traffic Campaign.png',
       label: 'III. Tráfego Pago',
-      onSelect: () => openInterest('III. Tráfego Pago'),
+      actionLabel: 'Conhecer serviço',
+      onSelect: () => window.location.assign('/servicos/trafego/'),
     },
     {
       image: '/Acompanhamento Estratégico em Roma.png',
       label: 'IV. Acompanhamento Estratégico',
       objectPosition: '75% center',
-      onSelect: () => openInterest('IV. Acompanhamento Estratégico'),
+      actionLabel: 'Conhecer serviço',
+      onSelect: () => window.location.assign('/servicos/acompanhamento/'),
     },
   ];
 
@@ -302,7 +305,7 @@ export function App() {
               </h2>
             </div>
             <p className="text-sm text-[#121212]/75 max-w-md leading-relaxed">
-              Arraste para o lado ou use as setinhas para navegar entre as frentes e clique no painel ativo para conhecer o serviço ou solicitar atendimento.
+              Arraste para o lado ou use as setinhas para navegar entre as frentes e clique no painel ativo para conhecer o serviço.
             </p>
           </div>
 
@@ -319,19 +322,6 @@ export function App() {
             expandRatio={0.62}
             grayscale={true}
           />
-
-          <nav aria-label="Páginas dos serviços" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_NAV.filter((item) => item.id !== "sites").map((item) => (
-              <a
-                key={item.id}
-                href={'/servicos/' + item.id + '/'}
-                className="flex items-center justify-between gap-3 border border-[#121212]/15 bg-[#F6F2E9] p-4 text-sm font-bold hover:border-[#C41212] hover:text-[#C41212] transition-colors"
-              >
-                {item.topic.replace(/^[IV]+\.\s+/, '')}
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-              </a>
-            ))}
-          </nav>
         </div>
       </section>
 
