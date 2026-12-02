@@ -22,7 +22,6 @@ export function App() {
   const [activeServiceIndex, setActiveServiceIndex] = useState<number>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [policiesOpen, setPoliciesOpen] = useState(false);
   const [interestTopic, setInterestTopic] = useState('Projeto Completo');
   const [name, setName] = useState('');
   const [business, setBusiness] = useState('');
@@ -408,13 +407,12 @@ export function App() {
             >
               WhatsApp
             </a>
-            <button
-              type="button"
-              onClick={() => setPoliciesOpen(true)}
-              className="block text-[#121212]/70 hover:text-[#121212] cursor-pointer text-left"
-            >
-              Políticas da Agência
-            </button>
+            <a href="/privacidade.html" className="block text-[#121212]/70 hover:underline">
+              Política de Privacidade
+            </a>
+            <a href="/termos.html" className="block text-[#121212]/70 hover:underline">
+              Termos de Uso
+            </a>
           </div>
         </div>
 
@@ -457,7 +455,7 @@ export function App() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Nome completo"
+                  placeholder="Como podemos chamar você?"
                   className="w-full px-3.5 py-2.5 bg-[#EFE9DD] border border-[#121212]/20 text-sm focus:outline-none focus:border-[#C41212]"
                 />
               </div>
@@ -493,19 +491,17 @@ export function App() {
                 </select>
               </div>
 
-              <p className="text-[11px] text-[#121212]/65 leading-relaxed">
-                Ao continuar, concorda com a nossa{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setModalOpen(false);
-                    setPoliciesOpen(true);
-                  }}
-                  className="underline font-semibold text-[#121212] hover:text-[#C41212] cursor-pointer"
+              <p className="text-xs text-[#121212]/70 leading-relaxed">
+                Ao continuar, os dados preenchidos serão incluídos no link que abre uma mensagem
+                no WhatsApp. Você pode revisar a mensagem antes de enviá-la. Consulte nossa{' '}
+                <a
+                  href="/privacidade.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold text-[#121212] hover:text-[#C41212]"
                 >
-                  Política de Privacidade e Termos
-                </button>{' '}
-                e autoriza o contacto inicial via WhatsApp.
+                  Política de Privacidade (abre em nova aba)
+                </a>.
               </p>
 
               <button
@@ -519,57 +515,6 @@ export function App() {
         </div>
       )}
 
-      {/* MODAL POLÍTICAS DA AGÊNCIA */}
-      {policiesOpen && (
-        <div className="fixed inset-0 z-50 bg-[#121212]/65 flex items-center justify-center p-4">
-          <div className="bg-[#F6F2E9] border border-[#121212]/20 max-w-xl w-full max-h-[85vh] overflow-y-auto p-8 relative space-y-4">
-            <button
-              type="button"
-              onClick={() => setPoliciesOpen(false)}
-              className="absolute top-5 right-5 text-[#121212]/60 hover:text-[#121212] cursor-pointer"
-              aria-label="Fechar políticas"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <p className="text-xs uppercase tracking-[0.22em] text-[#C41212] font-bold">
-              Roma Studio
-            </p>
-            <h3 className="text-2xl font-extrabold text-[#121212]">
-              Política de Privacidade e Termos de Uso
-            </h3>
-
-            <div className="space-y-3 text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
-              <p>
-                <strong>1. Dados tratados:</strong> Este site não recolhe nem armazena
-                senhas, fotografias de perfil, documentos sensíveis ou dados de
-                cartão/pagamento. Os dados preenchidos no formulário (nome, empresa ou
-                Instagram e serviço pretendido) são utilizados apenas para preparar a
-                mensagem de contacto no WhatsApp.
-              </p>
-              <p>
-                <strong>2. Direitos do titular (LGPD / GDPR):</strong> Pode solicitar a
-                correção, atualização ou eliminação de informações partilhadas através do
-                canal oficial <strong>studioromabr@gmail.com</strong> ou pelo Instagram{' '}
-                <strong>@studioromabr</strong>.
-              </p>
-              <p>
-                <strong>3. Propriedade intelectual:</strong> Todos os elementos visuais,
-                marcas, textos e componentes apresentados pertencem à Roma Studio ou aos
-                respetivos titulares, sendo proibida a reprodução não autorizada.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setPoliciesOpen(false)}
-              className="mt-2 px-6 py-3 bg-[#121212] text-[#F6F2E9] text-xs font-bold uppercase tracking-wider hover:bg-[#C41212] transition-colors cursor-pointer"
-            >
-              Fechar
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
