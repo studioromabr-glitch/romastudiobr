@@ -31,6 +31,29 @@ export default function MoedaRoma({
   size = 350,
 }: MoedaRomaProps) {
   const [spinning, setSpinning] = useState(false);
+  const [frontReady, setFrontReady] = useState(false);
+  const [backReady, setBackReady] = useState(false);
+  const ready = frontReady && backReady;
+  const frontRef = useRef<HTMLImageElement | null>(null);
+  const backRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setFrontReady(false);
+    setBackReady(false);
+    const decode = async (img: HTMLImageElement | null, setReady: (value: boolean) => void) => {
+      if (!img) return;
+      try {
+        await img.decode();
+        if (!cancelled && img.naturalWidth > 0) setReady(true);
+      } catch {
+        // Keep the available face visible and interaction disabled if loading fails.
+      }
+    };
+    void decode(frontRef.current, setFrontReady);
+    void decode(backRef.current, setBackReady);
+    return () => { cancelled = true; };
+  }, [frontSrc, backSrc]);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const spinAnim = useRef<ReturnType<typeof animate> | null>(null);
@@ -50,6 +73,7 @@ export default function MoedaRoma({
   const sweepB = useMotionValue(135);
 
   useEffect(() => {
+    if (!ready) return;
     const animA = animate(sweepA, [-45, 145], {
       duration: 5.5,
       repeat: Infinity,
@@ -69,7 +93,7 @@ export default function MoedaRoma({
       animB.stop();
       spinAnim.current?.stop();
     };
-  }, [sweepA, sweepB]);
+  }, [ready, sweepA, sweepB]);
 
   const combinedY = useTransform([turn, tiltY], ([t, y]) => Number(t) + Number(y));
   const rotorTransform = useMotionTemplate`perspective(1200px) scale(${liftZ}) rotateX(${tiltX}deg) rotateY(${combinedY}deg)`;
@@ -101,7 +125,7 @@ export default function MoedaRoma({
   `;
 
   const spinCoin = () => {
-    if (spinning) return;
+    if (!ready || spinning) return;
     setSpinning(true);
 
     const outcome = flipFairCoin();
@@ -125,7 +149,7 @@ export default function MoedaRoma({
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || spinning) return;
+    if (!ready || e.button !== 0 || spinning) return;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
@@ -141,7 +165,9 @@ export default function MoedaRoma({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!ready) return;
     const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
 
@@ -155,7 +181,7 @@ export default function MoedaRoma({
         g.moved = true;
       }
       if (g.moved) {
-        turn.set(g.baseDeg + (dx / size) * 180);
+        turn.set(g.baseDeg + (dx / rect.width) * 180);
       }
       return;
     }
@@ -192,11 +218,12 @@ export default function MoedaRoma({
   };
 
   return (
-    <div className="flex flex-col items-center select-none">
+    <div className="flex w-full min-w-0 flex-col items-center select-none">
       <div
         ref={rootRef}
         role="button"
-        tabIndex={0}
+        tabIndex={ready ? 0 : -1}
+        aria-disabled={!ready}
         aria-label="Moeda Roma Studio — Cara ou Coroa"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -209,12 +236,12 @@ export default function MoedaRoma({
             spinCoin();
           }
         }}
-        style={{ width: `${size}px`, height: `${size}px` }}
+        style={{ width: `min(100%, ${size}px)`, aspectRatio: '1 / 1', flexShrink: 0 }}
         className="relative rounded-full outline-none touch-none cursor-pointer"
       >
         <motion.span
           aria-hidden="true"
-          style={{ scaleX: shadowScaleX, opacity: shadowOpacity }}
+          style={{ scaleX: shadowScaleX, opacity: shadowOpacity, visibility: frontReady ? 'visible' : 'hidden' }}
           className="absolute -bottom-5 left-[12%] right-[12%] h-7 rounded-full bg-black blur-xl pointer-events-none"
         />
 
@@ -227,18 +254,22 @@ export default function MoedaRoma({
         >
           {/* Frente: Moeda Roma Studio */}
           <div
-            style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-            className="absolute inset-0 rounded-full overflow-hidden border border-[#2b2118]/45 shadow-2xl bg-[#1c1610]"
+            style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', visibility: frontReady ? 'visible' : 'hidden' }}
+            className="absolute inset-0 rounded-full overflow-hidden border border-[#2b2118]/45 shadow-2xl"
           >
             <img
+              ref={frontRef}
               src={frontSrc}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               alt="Moeda Roma Studio"
               draggable={false}
               className="w-full h-full object-cover scale-[1.06] contrast-110"
             />
             <motion.span
               aria-hidden="true"
-              style={{ background: crossReflectionBg }}
+              style={{ background: crossReflectionBg, opacity: ready ? 1 : 0 }}
               className="absolute inset-0 rounded-full pointer-events-none mix-blend-screen"
             />
           </div>
@@ -249,18 +280,22 @@ export default function MoedaRoma({
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
               transform: 'rotateY(180deg)',
+              visibility: ready ? 'visible' : 'hidden',
             }}
-            className="absolute inset-0 rounded-full overflow-hidden border border-[#2b2118]/45 shadow-2xl bg-[#1c1610]"
+            className="absolute inset-0 rounded-full overflow-hidden border border-[#2b2118]/45 shadow-2xl"
           >
             <img
+              ref={backRef}
               src={backSrc}
+              loading="eager"
+              decoding="async"
               alt="Moeda Soluções Digitais"
               draggable={false}
               className="w-full h-full object-cover scale-[1.06] contrast-110"
             />
             <motion.span
               aria-hidden="true"
-              style={{ background: crossReflectionBg }}
+              style={{ background: crossReflectionBg, opacity: ready ? 1 : 0 }}
               className="absolute inset-0 rounded-full pointer-events-none mix-blend-screen"
             />
           </div>
@@ -271,6 +306,7 @@ export default function MoedaRoma({
       <div className="mt-6 flex flex-col items-center gap-1.5 text-center">
         <button
           type="button"
+          disabled={!ready || spinning}
           onClick={spinCoin}
           className="text-xs uppercase tracking-[0.26em] text-[#121212]/80 hover:text-[#C41212] font-bold transition-colors cursor-pointer"
         >
