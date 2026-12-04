@@ -291,7 +291,7 @@ export function App() {
             gap={12}
             radius={16}
             expandRatio={0.62}
-            grayscale={true}
+            grayscale={false}
           />
         </div>
       </section>

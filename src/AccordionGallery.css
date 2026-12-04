@@ -86,15 +86,24 @@
   transition: background 0.55s ease;
 }
 
-/* Saturação bem baixa nos banners secundários no desktop */
+/* Cards secundários mantêm as cores, com desfoque suave. */
 .ag-panel:not(.ag-panel--active) .ag-panel__media {
-  filter: grayscale(0.88) saturate(0.25);
-  opacity: 0.85;
+  filter: blur(6px);
+  opacity: 0.95;
 }
 
 .ag-panel:not(.ag-panel--active):hover .ag-panel__media {
-  filter: grayscale(0.6) saturate(0.55);
-  opacity: 0.95;
+  filter: blur(4px);
+  opacity: 1;
+}
+
+/* Pequena ampliação evita bordas transparentes durante o blur. */
+.ag-panel__media img {
+  transition: transform 0.55s ease;
+}
+
+.ag-panel:not(.ag-panel--active) .ag-panel__media img {
+  transform: scale(1.07);
 }
 
 .ag-panel__label {
@@ -158,6 +167,9 @@
     filter: none !important;
     opacity: 1 !important;
   }
+  .accordion-gallery .ag-panel:not(.ag-panel--active) .ag-panel__media img {
+    transform: none;
+  }
   .ag-panel__bar,
   .ag-panel__text {
     opacity: 1 !important;
@@ -172,5 +184,9 @@
   .ag-panel,
   .ag-panel__media {
     will-change: auto;
+  }
+  .ag-panel__media,
+  .ag-panel__media img {
+    transition: none;
   }
 }
