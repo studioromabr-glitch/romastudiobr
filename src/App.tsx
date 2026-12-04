@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import MoedaRoma from './MoedaRoma';
 import AccordionGallery from './AccordionGallery';
@@ -6,8 +6,8 @@ import GradientText from './GradientText';
 import StarBorder from './StarBorder';
 
 const HEADER_LOGO_SRC = '/Roma Studio Logo with Red Arch Emblem.png';
-const MOEDA_FRENTE_SRC = '/moeda-frente.png';
-const MOEDA_VERSO_SRC = '/moeda-verso.png';
+const MOEDA_FRENTE_SRC = '/moeda-frente.webp';
+const MOEDA_VERSO_SRC = '/moeda-verso.webp';
 const PILLARS_BG_SRC = '/Ancient Rome in Cream and Burgundy.png';
 const WHATSAPP_NUMBER = '5519978266328';
 
@@ -25,23 +25,6 @@ export function App() {
   const [interestTopic, setInterestTopic] = useState('Projeto Completo');
   const [name, setName] = useState('');
   const [business, setBusiness] = useState('');
-  const [showStaticCoin, setShowStaticCoin] = useState(true);
-
-  useEffect(() => {
-    const preload = (src: string) => {
-      const img = new Image();
-      img.src = src;
-      img.decoding = 'async';
-    };
-    preload(MOEDA_FRENTE_SRC);
-    preload(MOEDA_VERSO_SRC);
-
-    const timer = window.setTimeout(() => {
-      setShowStaticCoin(false);
-    }, 1000);
-
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const openInterest = (topic = 'Projeto Completo') => {
     setInterestTopic(topic);
@@ -260,24 +243,12 @@ export function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex items-center justify-center">
-            {showStaticCoin ? (
-              <img
-                src={MOEDA_FRENTE_SRC}
-                alt="Roma Studio"
-                width={350}
-                height={350}
-                loading="eager"
-                decoding="sync"
-                className="w-[350px] h-[350px] rounded-full object-cover select-none"
-              />
-            ) : (
-              <MoedaRoma
-                frontSrc={MOEDA_FRENTE_SRC}
-                backSrc={MOEDA_VERSO_SRC}
-                size={350}
-              />
-            )}
+          <div className="lg:col-span-5 min-w-0 flex items-center justify-center">
+            <MoedaRoma
+              frontSrc={MOEDA_FRENTE_SRC}
+              backSrc={MOEDA_VERSO_SRC}
+              size={350}
+            />
           </div>
         </div>
       </section>
