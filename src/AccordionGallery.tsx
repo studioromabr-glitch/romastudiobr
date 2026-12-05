@@ -5,6 +5,7 @@ import './AccordionGallery.css';
 
 export interface AccordionGalleryItem {
   image: string;
+  staticImage?: string;
   label: string;
   actionLabel?: string;
   alt?: string;
@@ -322,7 +323,7 @@ export default function AccordionGallery({
                   }}
                 >
                   <img
-                    src={item.image}
+                    src={prefersReduced && item.staticImage ? item.staticImage : item.image}
                     alt={item.alt || item.label}
                     draggable={false}
                     style={{

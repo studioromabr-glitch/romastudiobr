@@ -70,25 +70,29 @@ export function App() {
 
   const galleryItems = [
     {
-      image: '/Classical Ruins Digital Design Banner.png',
+      image: '/I-desenvolvimento-sites-vento.gif',
+      staticImage: '/Classical Ruins Digital Design Banner.png',
       label: 'I. Desenvolvimento de Sites',
       actionLabel: 'Conhecer serviço',
       onSelect: () => navigateToService('/servicos/sites/'),
     },
     {
-      image: '/Roman Social Media Forum.png',
+      image: '/II-social-media-vento.gif',
+      staticImage: '/Roman Social Media Forum.png',
       label: 'II. Social Media',
       actionLabel: 'Conhecer serviço',
       onSelect: () => navigateToService('/servicos/social/'),
     },
     {
-      image: '/Ancient City Paid Traffic Campaign.png',
+      image: '/III-trafego-pago-vento.gif',
+      staticImage: '/Ancient City Paid Traffic Campaign.png',
       label: 'III. Tráfego Pago',
       actionLabel: 'Conhecer serviço',
       onSelect: () => navigateToService('/servicos/trafego/'),
     },
     {
-      image: '/Acompanhamento Estratégico em Roma.png',
+      image: '/IV-acompanhamento-estrategico-flecha.gif',
+      staticImage: '/Acompanhamento Estratégico em Roma.png',
       label: 'IV. Acompanhamento Estratégico',
       objectPosition: '75% center',
       actionLabel: 'Conhecer serviço',
