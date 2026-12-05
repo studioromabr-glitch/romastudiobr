@@ -1,4 +1,4 @@
-import { OWNER_HASH } from './bootstrap.mjs';
+import { OWNER_HASH, OWNER_EMAIL } from './bootstrap.mjs';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
   status, headers: {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff', ...headers}
@@ -72,12 +72,12 @@ export class RomaPortal {
         const email=emailOf(b.email), name=str(b.name,100), company=str(b.company,120), pw=b.password, activation=str(b.activation,100);
         if(!validEmail(email)||!name||typeof pw!=='string'||pw.length<12||pw.length>128)return err('Informe nome, e-mail válido e senha de 12 a 128 caracteres.');
         if(!this.rate('reg:'+await digest(email),4,3600)||!this.rate('reg:global',50,3600))return err('Tente novamente mais tarde.',429);
-        const owner=!!activation&&equal(await digest(activation),OWNER_HASH)&&email==='studioromasbr@gmail.com';
+        const owner=!!activation&&equal(await digest(activation),OWNER_HASH)&&email===OWNER_EMAIL;
         if(activation&&!owner)return err('Código de ativação inválido.',403);
         const salt=random(), password=await hashPassword(pw,salt), id=random();
         // Check again after asynchronous password hashing; inserts are atomic.
         if(this.one('SELECT id FROM users WHERE email=?',email))return err('Não foi possível cadastrar. Se já tem conta, entre ou fale com a Roma.',409);
-        if(email==='studioromasbr@gmail.com'&&!owner)return err('Esta conta está reservada para a agência.',403);
+        if(email===OWNER_EMAIL&&!owner)return err('Esta conta está reservada para a agência.',403);
         if(owner&&this.one("SELECT id FROM users WHERE role='admin'"))return err('A gestão já foi ativada.',409);
         this.run('INSERT INTO users VALUES(?,?,?,?,?,?,?,?,?)',id,email,name,company,password,salt,owner?'admin':'client',owner?1:0,date());
         return this.session(this.one('SELECT * FROM users WHERE id=?',id));
@@ -126,6 +126,17 @@ export class RomaPortal {
       if(path==='redeem'&&method==='POST'&&u.role==='client'){
         if(!this.rate('redeem:'+u.id,6,3600))return err('Tente novamente mais tarde.',429);
         const code=await digest(str(b.code,100));
+        // A one-time agency activation is bound to the confirmed account email.
+        if(u.email===OWNER_EMAIL&&equal(code,OWNER_HASH)){
+          const activated=this.ctx.storage.transactionSync(()=>{
+            if(this.one("SELECT id FROM users WHERE role='admin'"))return false;
+            this.run("UPDATE users SET role='admin',verified=1 WHERE id=? AND email=?",u.id,OWNER_EMAIL);
+            this.run('DELETE FROM sessions WHERE user_id=?',u.id);
+            return true;
+          });
+          if(!activated)return err('A gestão já foi ativada. Entre na conta administrativa.',409);
+          return this.session(this.one('SELECT * FROM users WHERE id=?',u.id));
+        }
         const invite=this.one('SELECT * FROM invites WHERE code=? AND email=? AND expires>?',code,u.email,Date.now());
         if(!invite)return err('Convite inválido ou expirado.',403);
         this.ctx.storage.transactionSync(()=>{this.run('DELETE FROM invites WHERE code=?',code);this.run('UPDATE users SET verified=1 WHERE id=?',u.id)});
@@ -149,7 +160,7 @@ export class RomaPortal {
       }
       if(u.role!=='admin')return err('Acesso não permitido.',403);
       if(path==='invite'&&method==='POST'){
-        const email=emailOf(b.email);if(!validEmail(email)||email==='studioromasbr@gmail.com')return err('E-mail inválido.');
+        const email=emailOf(b.email);if(!validEmail(email)||email===OWNER_EMAIL)return err('E-mail inválido.');
         const code=random(),hash=await digest(code);
         this.run('DELETE FROM invites WHERE email=? OR expires<=?',email,Date.now());
         this.run('INSERT INTO invites VALUES(?,?,?)',hash,email,Date.now()+86400000*7);return json({code});
