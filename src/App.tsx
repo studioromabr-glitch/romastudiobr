@@ -117,7 +117,7 @@ export function App() {
 
       {/* 2. CABEÇALHO EQUILIBRADO COM LOGO INTEIRA */}
       <header className="sticky top-0 z-40 bg-[#F6F2E9]/95 backdrop-blur-sm border-b border-[#121212]/10">
-        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
           <a href="#inicio" className="flex items-center shrink-0 h-16 overflow-hidden">
             <img
               src={HEADER_LOGO_SRC}
@@ -126,7 +126,7 @@ export function App() {
             />
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#121212]/80">
+          <nav className="hidden xl:flex items-center gap-5 text-sm font-semibold text-[#121212]/80">
             <a href="#inicio" className="hover:text-[#C41212] transition-colors">
               Início
             </a>
@@ -145,12 +145,14 @@ export function App() {
             </a>
           </nav>
 
-          <div className="hidden md:flex items-center shrink-0">
+          <div className="hidden xl:flex items-center shrink-0 gap-3">
+            <a data-cta-sound="" href="/cadastro" className="text-sm font-semibold hover:text-[#C41212] whitespace-nowrap">Cadastrar</a>
+            <a data-cta-sound="" href="/area-do-cliente" className="border border-[#C41212] px-3 py-3 text-[#C41212] text-sm font-bold whitespace-nowrap hover:bg-[#C41212] hover:text-white transition-colors">Área do Cliente</a>
             <button
               type="button"
               data-cta-sound=""
               onClick={() => openInterest('Projeto Completo')}
-              className="px-7 py-3 bg-[#C41212] text-[#F6F2E9] text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors cursor-pointer"
+              className="px-4 py-3 whitespace-nowrap bg-[#C41212] text-[#F6F2E9] text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors cursor-pointer"
             >
               Tenho Interesse
             </button>
@@ -159,7 +161,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[#121212]"
+            className="xl:hidden p-2 text-[#121212]"
             aria-label="Abrir menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -167,7 +169,7 @@ export function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#121212]/10 bg-[#F6F2E9] px-6 py-5 space-y-3">
+          <div className="xl:hidden border-t border-[#121212]/10 bg-[#F6F2E9] px-6 py-5 space-y-3">
             <a
               href="#inicio"
               onClick={() => setMobileMenuOpen(false)}
@@ -193,6 +195,8 @@ export function App() {
             >
               Fale Conosco
             </a>
+            <a data-cta-sound="" href="/cadastro" className="block py-2 text-sm font-semibold border-b border-[#121212]/10">Cadastrar</a>
+            <a data-cta-sound="" href="/area-do-cliente" className="block py-2 text-sm font-semibold text-[#C41212] border-b border-[#121212]/10">Área do Cliente</a>
             <button
               type="button"
               data-cta-sound=""

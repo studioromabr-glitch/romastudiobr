@@ -1,11 +1,16 @@
 {
   "name": "romastudiobr",
   "compatibility_date": "2026-12-02",
+  "main": "worker/index.mjs",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/portal/*", "/area-do-cliente", "/area-do-cliente/*", "/cadastro", "/cadastro/*"]
   },
-  "build": {
-    "command": "npm run build"
-  }
+  "durable_objects": {
+    "bindings": [{"name":"PORTAL","class_name":"RomaPortal"}]
+  },
+  "migrations": [{"tag":"portal-v1","new_sqlite_classes":["RomaPortal"]}],
+  "build": {"command":"npm run build"}
 }
