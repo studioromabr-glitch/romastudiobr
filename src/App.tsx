@@ -62,7 +62,7 @@ export function App() {
     const event = new Event('roma:service-cta', { cancelable: true });
     const soundAvailable = !window.dispatchEvent(event);
     if (soundAvailable) {
-      window.setTimeout(() => window.location.assign(path), 160);
+      window.setTimeout(() => window.location.assign(path), 280);
     } else {
       window.location.assign(path);
     }

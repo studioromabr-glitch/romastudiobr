@@ -1,4 +1,4 @@
-/* React Bits Sound Lab — Pebble (David Haz). Adapted for Roma Studio.
+/* React Bits Sound Lab — Pixel (David Haz). Adapted for Roma Studio.
    Source: https://github.com/DavidHDev/react-bits
 MIT + Commons Clause License Condition v1.0
 
@@ -854,42 +854,47 @@ async function renderSound(recipe, tune = {}, options = {}) {
 }
 
 
-const pebble = {
-  duration: 0.16,
-  seed: 11,
-  loudness: -18,
-  lowpass: 7000,
+const pixel = {
+  duration: 0.4,
+  seed: 318,
+  loudness: -19,
+  lowpass: 6000,
   reverb: { mix: 0.08, decay: 0.3, predelay: 0.01, damp: 5000 },
   layers: [
     {
       type: 'tone',
-      freq: { from: 560, to: 380, time: 0.028, curve: 3 },
+      harmonics: [1, 0, 0.33, 0, 0.2],
+      freq: 523.25,
       at: 0,
       gain: 0,
-      env: { attack: 0.0015, decay: 0.075, curve: 6 }
+      env: { attack: 0.002, hold: 0.03, decay: 0.012, curve: 5 }
     },
     {
       type: 'tone',
-      freq: { from: 1120, to: 820, time: 0.02, curve: 3 },
-      at: 0,
-      gain: -19,
-      env: { attack: 0.0015, decay: 0.03, curve: 6 }
+      harmonics: [1, 0, 0.33, 0, 0.2],
+      freq: 659.26,
+      at: 0.045,
+      gain: -1,
+      env: { attack: 0.002, hold: 0.03, decay: 0.012, curve: 5 }
     },
     {
-      type: 'noise',
-      color: 'pink',
-      at: 0,
-      gain: -21,
-      punch: true,
-      filter: [
-        { type: 'bandpass', freq: 1150, q: 0.8 },
-        { type: 'lowpass', freq: 2990, q: 0.5 }
-      ],
-      env: { attack: 0.001, decay: 0.007, curve: 6 }
+      type: 'tone',
+      harmonics: [1, 0, 0.33, 0, 0.2],
+      freq: 783.99,
+      at: 0.09,
+      gain: -2,
+      env: { attack: 0.002, hold: 0.03, decay: 0.012, curve: 5 }
+    },
+    {
+      type: 'tone',
+      harmonics: [1, 0, 0.33, 0, 0.2],
+      freq: 1046.5,
+      at: 0.135,
+      gain: -3,
+      env: { attack: 0.002, hold: 0.03, decay: 0.18, curve: 5 }
     }
   ]
 };
-
 
 
   // A single delegated listener handles React, static HTML and nested CTA icons.
@@ -902,7 +907,7 @@ const pebble = {
     if (!audioSupported) return Promise.resolve(null);
     if (buffer) return Promise.resolve(buffer);
     if (!pending) {
-      pending = renderSound(pebble, {}, { sampleRate: 44100, channels: 1 })
+      pending = renderSound(pixel, {}, { sampleRate: 44100, channels: 1 })
         .then(result => (buffer = result))
         .catch(() => null)
         .finally(() => { pending = null; });
