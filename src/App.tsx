@@ -56,31 +56,43 @@ export function App() {
     setModalOpen(false);
   };
 
+  // The card navigates on pointerup/keyboard, before a normal click can bubble.
+  // Allow the short audio attack to be heard without delaying other CTAs.
+  const navigateToService = (path: string) => {
+    const event = new Event('roma:service-cta', { cancelable: true });
+    const soundAvailable = !window.dispatchEvent(event);
+    if (soundAvailable) {
+      window.setTimeout(() => window.location.assign(path), 160);
+    } else {
+      window.location.assign(path);
+    }
+  };
+
   const galleryItems = [
     {
       image: '/Classical Ruins Digital Design Banner.png',
       label: 'I. Desenvolvimento de Sites',
       actionLabel: 'Conhecer serviço',
-      onSelect: () => window.location.assign('/servicos/sites/'),
+      onSelect: () => navigateToService('/servicos/sites/'),
     },
     {
       image: '/Roman Social Media Forum.png',
       label: 'II. Social Media',
       actionLabel: 'Conhecer serviço',
-      onSelect: () => window.location.assign('/servicos/social/'),
+      onSelect: () => navigateToService('/servicos/social/'),
     },
     {
       image: '/Ancient City Paid Traffic Campaign.png',
       label: 'III. Tráfego Pago',
       actionLabel: 'Conhecer serviço',
-      onSelect: () => window.location.assign('/servicos/trafego/'),
+      onSelect: () => navigateToService('/servicos/trafego/'),
     },
     {
       image: '/Acompanhamento Estratégico em Roma.png',
       label: 'IV. Acompanhamento Estratégico',
       objectPosition: '75% center',
       actionLabel: 'Conhecer serviço',
-      onSelect: () => window.location.assign('/servicos/acompanhamento/'),
+      onSelect: () => navigateToService('/servicos/acompanhamento/'),
     },
   ];
 
@@ -91,6 +103,7 @@ export function App() {
         <span>DIAGNÓSTICO DIGITAL ESTRATÉGICO PARA A SUA MARCA. </span>
         <button
           type="button"
+          data-cta-sound=""
           onClick={() => openInterest('Diagnóstico Digital Gratuito')}
           className="underline underline-offset-4 text-[#F6F2E9] hover:text-[#ff4d4d] font-semibold cursor-pointer ml-1"
         >
@@ -123,7 +136,7 @@ export function App() {
                 {item.label}
               </button>
             ))}
-            <a href="#contato" className="hover:text-[#C41212] transition-colors">
+            <a data-cta-sound="" href="#contato" className="hover:text-[#C41212] transition-colors">
               Fale Conosco
             </a>
           </nav>
@@ -131,6 +144,7 @@ export function App() {
           <div className="hidden md:flex items-center shrink-0">
             <button
               type="button"
+              data-cta-sound=""
               onClick={() => openInterest('Projeto Completo')}
               className="px-7 py-3 bg-[#C41212] text-[#F6F2E9] text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors cursor-pointer"
             >
@@ -168,6 +182,7 @@ export function App() {
               </button>
             ))}
             <a
+              data-cta-sound=""
               href="#contato"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-sm font-semibold border-b border-[#121212]/10"
@@ -176,6 +191,7 @@ export function App() {
             </a>
             <button
               type="button"
+              data-cta-sound=""
               onClick={() => openInterest('Projeto Completo')}
               className="w-full mt-2 py-3.5 bg-[#C41212] text-[#F6F2E9] text-sm font-bold"
             >
@@ -213,6 +229,7 @@ export function App() {
 
             <div className="pt-3 flex flex-wrap items-center gap-4">
               <StarBorder
+                data-cta-sound=""
                 onClick={() => openInterest('Projeto Completo')}
                 theme="dark"
                 backgroundColor="#C41212"
@@ -235,6 +252,7 @@ export function App() {
               </StarBorder>
 
               <a
+                data-cta-sound=""
                 href="#servicos"
                 className="px-6 py-3.5 text-sm font-bold text-[#121212] border-b-2 border-[#121212] hover:text-[#C41212] hover:border-[#C41212] transition-colors"
               >
@@ -313,6 +331,7 @@ export function App() {
 
           <button
             type="button"
+            data-cta-sound=""
             onClick={() => openInterest('Projeto Completo — Roma Studio')}
             className="px-8 py-4 bg-[#C41212] text-[#F6F2E9] text-sm font-bold tracking-wide hover:bg-[#9E0E0E] transition-colors cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
           >
@@ -347,6 +366,7 @@ export function App() {
             </a>
             <button
               type="button"
+              data-cta-sound=""
               onClick={() => openInterest('Contato via Rodapé')}
               className="block hover:text-[#C41212] cursor-pointer"
             >
@@ -479,6 +499,7 @@ export function App() {
               </p>
 
               <button
+                data-cta-sound=""
                 type="submit"
                 className="w-full py-3.5 bg-[#C41212] text-[#F6F2E9] text-sm font-bold hover:bg-[#9E0E0E] transition-colors cursor-pointer"
               >
